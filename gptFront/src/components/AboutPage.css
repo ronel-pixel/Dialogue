@@ -1,0 +1,107 @@
+/* About uses .dialogue layout for nav/foot alignment with HomePage */
+
+.about__head {
+  animation: about-emerge 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.about__body {
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    black 6%,
+    black 94%,
+    transparent
+  );
+}
+
+.about__label {
+  margin: 0 0 1.75rem;
+  font-size: 0.62rem;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.about__stream {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+  padding-bottom: 1rem;
+}
+
+.about__line {
+  margin: 0;
+  font-size: clamp(0.95rem, 2.4vw, 1.12rem);
+  font-weight: 300;
+  line-height: 1.7;
+  letter-spacing: 0.012em;
+  color: var(--text-dim);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.about__line--settled {
+  animation: line-settle 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.about__line--active {
+  color: var(--bright);
+  text-shadow: 0 0 20px var(--chip-glow-soft);
+}
+
+.about__line--typing .about__cursor {
+  display: inline-block;
+  width: 2px;
+  height: 0.95em;
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  background: var(--cyan);
+  box-shadow: 0 0 8px var(--chip-glow);
+  animation: cursor-blink 0.9s step-end infinite;
+}
+
+/* Invisible spacer matching chat input row height (see .utter on HomePage) */
+.about__foot-spacer {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.about__foot-spacer-inner {
+  min-height: calc(1em + 0.42rem + 2rem);
+}
+
+@keyframes about-emerge {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes line-settle {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes cursor-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@media (max-width: 640px) {
+  .about__stream {
+    gap: 1.15rem;
+  }
+}

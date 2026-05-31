@@ -1,0 +1,121 @@
+.flow {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    black 8%,
+    black 92%,
+    transparent
+  );
+}
+
+.flow__track {
+  display: flex;
+  flex-direction: column;
+  gap: 2.75rem;
+  padding: 0.5rem 0 3rem;
+}
+
+.flow__line--fresh.flow__line--assistant {
+  animation: line-arrive 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.flow__line--fresh.flow__line--user {
+  animation: whisper-arrive 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes line-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+    filter: blur(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes whisper-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.flow__text {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.flow__line--assistant .flow__text {
+  font-size: clamp(1.15rem, 3.2vw, 1.45rem);
+  font-weight: 200;
+  line-height: 1.65;
+  letter-spacing: 0.012em;
+  color: var(--bright);
+  transition: text-shadow 1.2s ease, opacity 1.2s ease;
+}
+
+.flow__line--assistant.flow__line--fresh .flow__text {
+  text-shadow:
+    0 0 24px var(--chip-glow-soft),
+    0 1px 1px var(--shadow-md);
+}
+
+.flow__line--assistant.flow__line--settled .flow__text {
+  text-shadow: none;
+}
+
+.flow__line--user {
+  align-self: flex-end;
+  max-width: 78%;
+  text-align: right;
+}
+
+.flow__line--user .flow__text {
+  font-size: 0.92rem;
+  font-weight: 300;
+  line-height: 1.55;
+  color: var(--whisper);
+}
+
+.flow__line--forming {
+  opacity: 0.5;
+}
+
+.flow__forming {
+  position: relative;
+  height: 2px;
+  max-width: 120px;
+  margin-top: 0.5rem;
+  background: rgba(0, 102, 204, 0.08);
+  overflow: hidden;
+}
+
+.flow__forming span {
+  display: block;
+  height: 100%;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--cyan),
+    transparent
+  );
+  box-shadow: 0 0 8px var(--chip-glow);
+  animation: form-shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes form-shimmer {
+  0% { transform: translateX(-120%); }
+  100% { transform: translateX(320%); }
+}

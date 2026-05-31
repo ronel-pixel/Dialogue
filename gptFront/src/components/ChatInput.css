@@ -1,0 +1,147 @@
+.utter {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.75rem;
+  background: transparent;
+}
+
+.utter__track {
+  flex: 1;
+  min-width: 0;
+  padding-bottom: 0.42rem;
+  border-bottom: 1px solid rgba(0, 102, 204, 0.18);
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.utter:focus-within .utter__track {
+  border-bottom-color: var(--blue-mid);
+  box-shadow: 0 1px 0 var(--chip-glow-soft);
+}
+
+.utter__field {
+  display: block;
+  width: 100%;
+  height: 1em;
+  min-height: 1em;
+  max-height: 120px;
+  padding: 0;
+  margin: 0;
+  border: none;
+  outline: none;
+  resize: none;
+  overflow: hidden;
+  background: transparent;
+  font-family: var(--font);
+  font-size: 0.95rem;
+  font-weight: 300;
+  line-height: 1em;
+  color: var(--text);
+  caret-color: var(--blue-mid);
+  box-sizing: border-box;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.utter__field::placeholder {
+  color: rgba(0, 61, 122, 0.12);
+  font-weight: 300;
+  line-height: 1em;
+}
+
+.utter__field:disabled {
+  opacity: 0.45;
+}
+
+.utter__send {
+  flex-shrink: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-width: 2rem;
+  height: 2rem;
+  margin: 0 0 0.05rem;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.utter__send-glyph {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.08rem;
+}
+
+.utter__send-symbol {
+  font-family: var(--font-math);
+  font-size: 1.45rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1;
+  color: rgba(0, 102, 204, 0.14);
+  transition:
+    color 0.25s ease,
+    text-shadow 0.25s ease,
+    transform 0.25s ease;
+}
+
+.utter__send-code {
+  font-family: ui-monospace, 'Cascadia Code', 'Consolas', monospace;
+  font-size: 0.38rem;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  color: rgba(0, 102, 204, 0);
+  transition:
+    color 0.25s ease,
+    text-shadow 0.25s ease;
+}
+
+.utter--filled .utter__send-symbol {
+  color: var(--blue-deep);
+  text-shadow:
+    0 0 12px var(--chip-glow-soft),
+    0 0 24px rgba(94, 231, 255, 0.2);
+  transform: scale(1.04);
+}
+
+.utter--filled .utter__send-code {
+  color: rgba(0, 102, 204, 0.45);
+  text-shadow: 0 0 8px var(--chip-glow-soft);
+}
+
+.utter__send:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.utter--filled .utter__send:hover:not(:disabled) .utter__send-symbol {
+  color: var(--blue-mid);
+  text-shadow:
+    0 0 16px var(--chip-glow),
+    0 0 28px rgba(94, 231, 255, 0.35);
+}
+
+.utter--filled .utter__send:hover:not(:disabled) .utter__send-code {
+  color: var(--cyan);
+}
+
+.utter:focus-within .utter__send:not(:disabled) .utter__send-symbol {
+  color: rgba(0, 102, 204, 0.24);
+}
+
+.utter--filled:focus-within .utter__send:not(:disabled) .utter__send-symbol {
+  color: var(--blue-deep);
+}
+
+.utter__send:disabled {
+  cursor: default;
+}
+
+.utter--disabled {
+  opacity: 0.45;
+  pointer-events: none;
+}

@@ -1,0 +1,403 @@
+.presence {
+  --presence-intensity: 0;
+  position: relative;
+  width: 88px;
+  height: 88px;
+  filter:
+    drop-shadow(0 8px 24px rgba(0, 61, 122, 0.1))
+    drop-shadow(0 0 32px rgba(94, 231, 255, 0.2));
+}
+
+.presence__halo {
+  position: absolute;
+  inset: -60%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(184, 244, 255, 0.75) 0%,
+    rgba(94, 231, 255, 0.2) 35%,
+    transparent 65%
+  );
+  animation: halo-breathe 5s ease-in-out infinite;
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.presence__body {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  background: radial-gradient(
+    circle at 35% 30%,
+    rgba(255, 255, 255, 1) 0%,
+    rgba(184, 244, 255, 0.75) 22%,
+    rgba(0, 102, 204, 0.2) 55%,
+    rgba(0, 61, 122, 0.12) 100%
+  );
+  box-shadow:
+    0 4px 20px rgba(0, 61, 122, 0.08),
+    0 0 48px rgba(94, 231, 255, 0.35),
+    inset 0 -12px 24px rgba(0, 61, 122, 0.05);
+  animation: body-morph 9s ease-in-out infinite;
+  transition:
+    box-shadow 0.55s ease,
+    transform 0.55s ease,
+    filter 0.55s ease;
+}
+
+.presence__inner {
+  position: absolute;
+  inset: 22%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 40% 35%,
+    rgba(255, 255, 255, 1) 0%,
+    rgba(232, 228, 220, 0.5) 40%,
+    transparent 70%
+  );
+  animation: inner-shift 6s ease-in-out infinite;
+  transition: transform 0.5s ease, opacity 0.5s ease;
+}
+
+.presence__core {
+  position: absolute;
+  inset: 38%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 40% 35%,
+    #ffffff 0%,
+    var(--cyan-bright) 100%
+  );
+  box-shadow: 0 0 16px var(--chip-glow);
+  opacity: 0.6;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.presence__specular {
+  position: absolute;
+  top: 12%;
+  left: 18%;
+  width: 28%;
+  height: 18%;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.95);
+  filter: blur(2px);
+  transition: transform 0.5s ease;
+}
+
+.presence__orbit {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 102, 204, 0.12);
+  transition: border-color 0.5s ease, animation-duration 0.5s ease;
+}
+
+.presence__orbit--outer {
+  inset: -18%;
+  animation: orbit-spin 20s linear infinite;
+}
+
+.presence__orbit--inner {
+  inset: -8%;
+  animation: orbit-spin 14s linear infinite reverse;
+  opacity: 0.55;
+}
+
+.presence__ripple,
+.presence__arc {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.presence__ripple {
+  border: 1px solid rgba(94, 231, 255, 0.4);
+}
+
+.presence__arc {
+  border: 1px solid rgba(0, 102, 204, 0.25);
+}
+
+/* Home — no AI interaction yet: grayscale only, no cyan */
+.presence--dormant {
+  filter: drop-shadow(0 6px 18px rgba(90, 100, 110, 0.12));
+  transition: filter 0.55s ease;
+}
+
+.presence--dormant .presence__halo {
+  background: radial-gradient(
+    circle,
+    rgba(200, 206, 214, 0.35) 0%,
+    rgba(180, 186, 194, 0.12) 40%,
+    transparent 65%
+  );
+  animation: none;
+  opacity: 0.55;
+  transform: scale(0.96);
+}
+
+.presence--dormant .presence__body {
+  background: radial-gradient(
+    circle at 35% 30%,
+    rgba(248, 249, 251, 1) 0%,
+    rgba(210, 216, 224, 0.55) 45%,
+    rgba(170, 178, 188, 0.35) 100%
+  );
+  box-shadow:
+    0 4px 16px rgba(80, 90, 100, 0.08),
+    inset 0 -8px 18px rgba(120, 128, 138, 0.06);
+  animation: none;
+  transform: scale(0.98);
+}
+
+.presence--dormant .presence__inner {
+  background: radial-gradient(
+    circle at 40% 35%,
+    rgba(255, 255, 255, 0.9) 0%,
+    rgba(200, 206, 214, 0.35) 50%,
+    transparent 70%
+  );
+  animation: none;
+  opacity: 0.85;
+}
+
+.presence--dormant .presence__core {
+  background: radial-gradient(
+    circle at 40% 35%,
+    #f0f2f5 0%,
+    #b8bec8 100%
+  );
+  box-shadow: none;
+  opacity: 0.45;
+}
+
+.presence--dormant .presence__orbit {
+  border-color: rgba(140, 150, 162, 0.2);
+  animation-duration: 32s;
+  opacity: 0.35;
+}
+
+.presence--dormant .presence__orbit--inner {
+  opacity: 0.25;
+}
+
+.presence--dormant .presence__ripple,
+.presence--dormant .presence__arc {
+  display: none;
+}
+
+.presence--idle .presence__core {
+  opacity: 0.4;
+}
+
+.presence--attentive .presence__halo {
+  animation-duration: 3.5s;
+  transform: scale(calc(1 + var(--presence-intensity) * 0.05));
+}
+
+.presence--attentive .presence__body {
+  transform: scale(1.03);
+  box-shadow:
+    0 6px 28px rgba(0, 61, 122, 0.1),
+    0 0 50px rgba(94, 231, 255, 0.4);
+}
+
+.presence--attentive .presence__core {
+  opacity: 0.7;
+}
+
+.presence--composing .presence__halo {
+  animation-duration: calc(2.8s - var(--presence-intensity) * 1.2s);
+  transform: scale(calc(0.92 + var(--presence-intensity) * 0.18));
+}
+
+.presence--composing .presence__body {
+  transform: scale(calc(0.96 + var(--presence-intensity) * 0.08));
+  filter: saturate(calc(1 + var(--presence-intensity) * 0.15));
+}
+
+.presence--composing .presence__inner {
+  animation-duration: calc(4s - var(--presence-intensity) * 2s);
+}
+
+.presence--composing .presence__core {
+  opacity: calc(0.5 + var(--presence-intensity) * 0.45);
+  transform: scale(calc(0.9 + var(--presence-intensity) * 0.2));
+}
+
+.presence--composing .presence__orbit--inner {
+  border-color: rgba(0, 102, 204, calc(0.1 + var(--presence-intensity) * 0.12));
+  animation-duration: calc(10s - var(--presence-intensity) * 6s);
+}
+
+.presence--intensity-mid .presence__arc {
+  animation: arc-flash 1.8s ease-in-out infinite;
+}
+
+.presence--intensity-high .presence__body {
+  box-shadow:
+    0 8px 32px rgba(0, 61, 122, calc(0.08 + var(--presence-intensity) * 0.06)),
+    0 0 60px rgba(94, 231, 255, calc(0.25 + var(--presence-intensity) * 0.2));
+}
+
+.presence--absorbing .presence__body {
+  animation: absorb-pulse 0.45s ease-out forwards;
+  transform: scale(0.88);
+}
+
+.presence--absorbing .presence__halo {
+  animation: absorb-halo 0.45s ease-out forwards;
+}
+
+.presence--absorbing .presence__ripple {
+  animation: ripple-out 0.45s ease-out forwards;
+}
+
+.presence--processing .presence__body {
+  animation: body-morph 1.6s ease-in-out infinite;
+}
+
+.presence--processing .presence__inner {
+  animation-duration: 0.9s;
+}
+
+.presence--processing .presence__orbit--outer {
+  animation-duration: 3s;
+  border-color: rgba(0, 102, 204, 0.2);
+}
+
+.presence--processing .presence__orbit--inner {
+  animation-duration: 2s;
+  opacity: 0.85;
+}
+
+.presence--processing .presence__core {
+  opacity: 0.9;
+  animation: core-flicker 1.2s ease-in-out infinite;
+}
+
+.presence--express-brief .presence__body {
+  transform: scale(1.05);
+  box-shadow:
+    0 8px 36px rgba(0, 61, 122, 0.12),
+    0 0 60px rgba(94, 231, 255, 0.35);
+}
+
+.presence--express-brief .presence__ripple {
+  animation: ripple-out 0.7s ease-out forwards;
+}
+
+.presence--express-thoughtful .presence__body {
+  animation: express-expand 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.presence--express-thoughtful .presence__halo {
+  animation: express-halo 1.4s ease-out forwards;
+}
+
+.presence--express-thoughtful .presence__ripple {
+  animation: ripple-out 1.4s ease-out forwards;
+}
+
+.presence--express-curious .presence__body {
+  transform: scale(1.04) rotate(-4deg);
+  filter: hue-rotate(12deg) saturate(1.1);
+}
+
+.presence--express-curious .presence__specular {
+  transform: translate(8%, 6%);
+}
+
+.presence--express-curious .presence__orbit--outer {
+  animation-duration: 6s;
+  border-color: rgba(94, 231, 255, 0.35);
+}
+
+.presence--express-curious .presence__arc {
+  animation: arc-flash 1s ease-in-out 2;
+}
+
+.presence--express-warm .presence__body {
+  transform: scale(1.08);
+  box-shadow:
+    0 10px 40px rgba(0, 61, 122, 0.12),
+    0 0 80px rgba(184, 244, 255, 0.55);
+  filter: saturate(1.08);
+}
+
+.presence--express-warm .presence__core {
+  opacity: 1;
+  transform: scale(1.15);
+}
+
+.presence--express-warm .presence__ripple {
+  animation: ripple-out 1s ease-out forwards;
+}
+
+@keyframes halo-breathe {
+  0%, 100% { transform: scale(0.95); opacity: 0.75; }
+  50% { transform: scale(1.05); opacity: 1; }
+}
+
+@keyframes body-morph {
+  0%, 100% { border-radius: 50%; }
+  33% { border-radius: 46% 54% 52% 48%; }
+  66% { border-radius: 52% 48% 46% 54%; }
+}
+
+@keyframes inner-shift {
+  0%, 100% { transform: translate(0, 0); opacity: 0.9; }
+  50% { transform: translate(3%, -2%); opacity: 1; }
+}
+
+@keyframes orbit-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes ripple-out {
+  0% { opacity: 0.5; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.85); }
+}
+
+@keyframes arc-flash {
+  0%, 100% { opacity: 0; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(1.12); }
+}
+
+@keyframes absorb-pulse {
+  0% { transform: scale(1); }
+  40% { transform: scale(0.82); filter: brightness(1.15); }
+  100% { transform: scale(0.94); filter: brightness(1); }
+}
+
+@keyframes absorb-halo {
+  0% { opacity: 0.7; transform: scale(1); }
+  50% { opacity: 1; transform: scale(0.75); }
+  100% { opacity: 0.8; transform: scale(0.9); }
+}
+
+@keyframes core-flicker {
+  0%, 100% { opacity: 0.75; }
+  50% { opacity: 1; }
+}
+
+@keyframes express-expand {
+  0% { transform: scale(0.94); }
+  55% { transform: scale(1.1); }
+  100% { transform: scale(1.02); }
+}
+
+@keyframes express-halo {
+  0% { opacity: 0.5; transform: scale(0.9); }
+  100% { opacity: 1; transform: scale(1.15); }
+}
+
+@media (max-width: 640px) {
+  .presence {
+    width: 72px;
+    height: 72px;
+  }
+}

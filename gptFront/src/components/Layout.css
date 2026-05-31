@@ -1,0 +1,68 @@
+.void {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.void__depth {
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 90% 55% at 50% -5%, rgba(94, 231, 255, 0.14) 0%, transparent 52%),
+    radial-gradient(ellipse 55% 45% at 95% 90%, rgba(0, 61, 122, 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse 45% 40% at 5% 75%, rgba(94, 231, 255, 0.08) 0%, transparent 48%),
+    linear-gradient(180deg, #ffffff 0%, var(--bg) 100%);
+  pointer-events: none;
+}
+
+.void__light {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(90px);
+  pointer-events: none;
+  animation: light-drift 26s ease-in-out infinite;
+}
+
+.void__light--a {
+  display: block;
+  width: 42vmax;
+  height: 42vmax;
+  top: -12vmax;
+  right: 10%;
+  background: rgba(94, 231, 255, 0.12);
+}
+
+.void__light--b {
+  display: block;
+  width: 36vmax;
+  height: 36vmax;
+  bottom: -14vmax;
+  left: 5%;
+  background: rgba(0, 102, 204, 0.07);
+  animation-delay: -10s;
+}
+
+@keyframes light-drift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(2%, 2%) scale(1.05); }
+}
+
+.void__stage {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+}
+
+.void__stage::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.04;
+  background-image:
+    linear-gradient(rgba(94, 231, 255, 0.5) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 102, 204, 0.2) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at 50% 30%, black 15%, transparent 70%);
+}

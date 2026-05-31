@@ -1,0 +1,43 @@
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+*.suo
+
+# --- Secrets (never commit) ---
+.env
+.env.local
+.env.*.local
+*.pem
+
+# --- gptFront (Node / Vite) ---
+gptFront/node_modules/
+gptFront/dist/
+gptFront/dist-ssr/
+gptFront/*.local
+gptFront/logs/
+gptFront/*.log
+gptFront/npm-debug.log*
+gptFront/yarn-debug.log*
+gptFront/yarn-error.log*
+gptFront/pnpm-debug.log*
+
+# --- gptBack (Python / FastAPI) ---
+gptBack/.venv/
+gptBack/venv/
+gptBack/env/
+gptBack/__pycache__/
+gptBack/**/__pycache__/
+gptBack/*.py[cod]
+gptBack/*$py.class
+gptBack/.pytest_cache/
+gptBack/.mypy_cache/
+gptBack/.ruff_cache/
+gptBack/.coverage
+gptBack/htmlcov/
+gptBack/*.egg-info/
+gptBack/dist/
+gptBack/build/
