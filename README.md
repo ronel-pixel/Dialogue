@@ -1,6 +1,15 @@
-# Dialogue — GPT Chat Interface
+# Dialogue | Full-stack AI chat
 
-A minimal full-stack chat application: a React UI for ongoing conversations with an AI assistant, a FastAPI backend, MySQL persistence, and OpenAI for replies. Each dialogue is stored with ordered messages so context is preserved across turns.
+A conversational AI application built with React, TypeScript, FastAPI, MySQL and OpenAI. Conversation history is persisted on the server and passed back to the model to maintain context across turns.
+
+## Engineering highlights
+
+- Persistent multi-turn conversations with ordered messages and a history panel.
+- Layered backend architecture: REST controllers, services, repositories and SQLAlchemy models.
+- Typed frontend API client, DTO mapping and consistent frontend/backend error codes.
+- Configurable OpenAI integration, database-backed conversation history and API health endpoint.
+
+**Stack:** React · TypeScript · Vite · Python · FastAPI · SQLAlchemy · MySQL · OpenAI API
 
 ---
 
