@@ -58,3 +58,12 @@ class Message(Base):
     sent_at: Mapped[datetime] = mapped_column(DATETIME(fsp=3), nullable=False)
 
     conversation: Mapped["Conversation"] = relationship(back_populates="messages")
+
+
+class DemoConversationOwner(Base):
+    __tablename__ = "demo_conversation_owners"
+
+    conversation_id: Mapped[str] = mapped_column(
+        String(36), ForeignKey("conversations.id", ondelete="CASCADE"), primary_key=True
+    )
+    owner_hash: Mapped[str] = mapped_column(String(64), nullable=False, index=True)
