@@ -34,6 +34,9 @@ class OpenAIService:
         return payload
 
     def complete(self, messages: list[Message]) -> str:
+        if self._settings.demo_mode:
+            return "This is a sample reply from the Dialogue demo."
+
         client = self._get_client()
         try:
             response = client.chat.completions.create(
