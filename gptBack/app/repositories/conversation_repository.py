@@ -6,7 +6,7 @@ from datetime import datetime
 from sqlalchemy import exists, func, select
 from sqlalchemy.orm import Session, selectinload
 
-from app.models.db_models import Conversation, Message, MessageAuthor
+from app.models.db_models import Conversation, DemoConversationOwner, Message, MessageAuthor
 
 
 @dataclass(frozen=True)
@@ -18,13 +18,24 @@ class ConversationSummaryRow:
 
 
 class ConversationRepository:
+    def __init__(self, owner_hash: str | None = None) -> None:
+        self._owner_hash = owner_hash
+
+    def _scope(self, stmt):
+        if self._owner_hash is None:
+            return stmt
+        return stmt.where(exists().where(
+            DemoConversationOwner.conversation_id == Conversation.id,
+            DemoConversationOwner.owner_hash == self._owner_hash,
+        ))
+
     def get_by_id(self, db: Session, conversation_id: str) -> Conversation | None:
         stmt = (
             select(Conversation)
             .where(Conversation.id == conversation_id)
             .options(selectinload(Conversation.messages))
         )
-        return db.scalars(stmt).first()
+        return db.scalars(self._scope(stmt)).first()
 
     def list_summaries(self, db: Session) -> list[ConversationSummaryRow]:
         # Only conversations that contain at least one user (human) message — matches frontend.
@@ -73,7 +84,7 @@ class ConversationRepository:
         )
 
         rows: list[ConversationSummaryRow] = []
-        for conversation, message_count, last_content, first_human in db.execute(stmt).all():
+        for conversation, message_count, last_content, first_human in db.execute(self._scope(stmt)).all():
             rows.append(
                 ConversationSummaryRow(
                     conversation=conversation,
@@ -101,6 +112,8 @@ class ConversationRepository:
         )
         db.add(conversation)
         db.flush()
+        if self._owner_hash is not None:
+            db.add(DemoConversationOwner(conversation_id=conversation_id, owner_hash=self._owner_hash))
         return conversation
 
     def add_message(
