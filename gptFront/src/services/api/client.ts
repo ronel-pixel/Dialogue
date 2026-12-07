@@ -55,16 +55,28 @@ async function parseErrorBody(response: Response): Promise<{
   }
 }
 
+function demoSession(): string {
+  const key = 'dialogue.demoSession'
+  const existing = sessionStorage.getItem(key)
+  if (existing && /^[0-9a-f]{64}$/.test(existing)) return existing
+
+  const bytes = crypto.getRandomValues(new Uint8Array(32))
+  const token = Array.from(bytes, byte => byte.toString(16).padStart(2, '0')).join('')
+  sessionStorage.setItem(key, token)
+  return token
+}
+
 export async function apiRequest<T>(path: string, init?: RequestInit): Promise<T> {
   const base = envConfig.apiBaseUrl.replace(/\/$/, '')
   const url = `${base}${path.startsWith('/') ? path : `/${path}`}`
 
+  const headers = new Headers(init?.headers)
+  if (!headers.has('Content-Type')) headers.set('Content-Type', 'application/json')
+  if (import.meta.env.VITE_DEMO_MODE === 'true') headers.set('X-Demo-Session', demoSession())
+
   const response = await fetch(url, {
     ...init,
-    headers: {
-      'Content-Type': 'application/json',
-      ...init?.headers,
-    },
+    headers,
   })
 
   if (!response.ok) {
