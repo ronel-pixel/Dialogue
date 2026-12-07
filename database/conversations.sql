@@ -101,3 +101,12 @@ INSERT INTO messages (conversation_id, sequence_number, author, content, sent_at
 -- 4. Frontend ChatRole mapping (for future API):
 --      user      → human
 --      assistant → assistant
+
+CREATE TABLE IF NOT EXISTS demo_conversation_owners (
+  conversation_id CHAR(36) NOT NULL,
+  owner_hash VARCHAR(64) NOT NULL,
+  PRIMARY KEY (conversation_id),
+  KEY idx_demo_conversation_owner (owner_hash),
+  CONSTRAINT fk_demo_conversation_owner FOREIGN KEY (conversation_id)
+    REFERENCES conversations (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
