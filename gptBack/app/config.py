@@ -23,6 +23,8 @@ class Settings(BaseSettings):
     mysql_password: str = ""
     mysql_database: str = "dialogue"
 
+    mysql_verify_tls: bool = False
+
     cors_origins: str = "http://127.0.0.1:5173,http://localhost:5173"
 
     openai_api_key: str = ""
@@ -38,8 +40,9 @@ class Settings(BaseSettings):
         """SQLAlchemy URL built from MYSQL_* env vars (not stored in .env)."""
         encoded_password = quote_plus(self.mysql_password)
         return (
-            f"mysql+pymysql://{self.mysql_user}:{encoded_password}"
+            f"mysql+pymysql://{quote_plus(self.mysql_user)}:{encoded_password}"
             f"@{self.mysql_host}:{self.mysql_port}/{self.mysql_database}"
+            + ("?ssl_verify_cert=true&ssl_verify_identity=true" if self.mysql_verify_tls else "")
         )
 
     @property
